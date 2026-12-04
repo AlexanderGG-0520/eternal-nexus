@@ -11,21 +11,21 @@ export const items = [
  {id:'blade',ja:'訓練の剣',en:'Training Sword',descJa:'攻撃力 +6',descEn:'Attack damage +6',price:350,stats:{bonusAttack:6}},
  {id:'mail',ja:'守りの鎖帷子',en:'Guard Mail',descJa:'物理防御 +12',descEn:'Armor +12',price:300,stats:{armor:12}},
  {id:'tempo',ja:'疾風の短剣',en:'Tempo Dagger',descJa:'攻撃速度 +15%',descEn:'Attack speed +15%',price:250,stats:{speed:.15}},
- {id:'focus',ja:'術師の珠',en:'Mage Orb',descJa:'魔力 +10',descEn:'Ability power +10',price:400,stats:{bonusMagicPower:10}},
+ {id:'focus',ja:'術師の珠',en:'Mage Orb',descJa:'魔力 +11',descEn:'Ability power +10',price:400,stats:{bonusMagicPower:11}},
  {id:'edge',ja:'研磨の刃',en:'Honed Edge',descJa:'攻撃力 +5、AH +5',descEn:'Attack damage +5, ability haste +5',price:450,stats:{bonusAttack:5,abilityHaste:5}},
- {id:'war_pick',ja:'戦士のつるはし',en:'War Pick',descJa:'攻撃力 +10',descEn:'Attack damage +10',price:875,stats:{bonusAttack:10}},
- {id:'arcane_wand',ja:'秘術の杖',en:'Arcane Wand',descJa:'魔力 +14',descEn:'Ability power +14',price:850,stats:{bonusMagicPower:14}},
- {id:'greatsword',ja:'巨兵の大剣',en:'Titan Greatsword',descJa:'攻撃力 +15',descEn:'Attack damage +15',price:1300,stats:{bonusAttack:15}},
- {id:'grand_rod',ja:'大魔導のロッド',en:'Grand Sorcerer Rod',descJa:'魔力 +22',descEn:'Ability power +22',price:1250,stats:{bonusMagicPower:22}},
+ {id:'war_pick',ja:'戦士のつるはし',en:'War Pick',descJa:'攻撃力 +15',descEn:'Attack damage +10',price:875,stats:{bonusAttack:15}},
+ {id:'arcane_wand',ja:'秘術の杖',en:'Arcane Wand',descJa:'魔力 +23',descEn:'Ability power +14',price:850,stats:{bonusMagicPower:23}},
+ {id:'greatsword',ja:'巨兵の大剣',en:'Titan Greatsword',descJa:'攻撃力 +22',descEn:'Attack damage +15',price:1300,stats:{bonusAttack:22}},
+ {id:'grand_rod',ja:'大魔導のロッド',en:'Grand Sorcerer Rod',descJa:'魔力 +34',descEn:'Ability power +22',price:1250,stats:{bonusMagicPower:34}},
  {id:'ward',ja:'守護者の刃',en:'Warden Blade',descJa:'攻撃力 +9、物理防御 +18',descEn:'Attack damage +9, armor +18',price:1100,parts:['blade','mail'],stats:{bonusAttack:9,armor:18}},
  {id:'storm',ja:'雷の牙',en:'Storm Fang',descJa:'攻撃速度 +25%、オンヒット魔法ダメージ +4',descEn:'Attack speed +25%, on-hit magic damage +4',price:1050,parts:['blade','tempo'],stats:{speed:.25,onHitMagic:4}},
  {id:'reaver',ja:'追撃の刃',en:'Pursuit Blade',descJa:'攻撃力 +12、脅威 +5、AH +10',descEn:'Attack damage +12, lethality +5, ability haste +10',price:1200,parts:['blade','edge','haste_mote'],stats:{bonusAttack:12,lethality:5,abilityHaste:10}},
  {id:'wellspring',ja:'魔泉の焦点',en:'Wellspring Focus',descJa:'魔力 +14、最大マナ +40（マナを持つキャラのみ）、AH +10',descEn:'Ability power +14, max mana +40 (mana users only), ability haste +10',price:1100,parts:['focus','mana_crystal','haste_mote'],stats:{bonusMagicPower:14,maxMana:40,abilityHaste:10}},
- {id:'arcane',ja:'秘術の焦点',en:'Arcane Focus',descJa:'魔力 +26、魔法防御貫通 +5、AH +10',descEn:'Ability power +26, magic penetration +5, ability haste +10',price:1300,parts:['focus','arcane_wand'],stats:{bonusMagicPower:26,magicPenFlat:5,abilityHaste:10}},
- {id:'executioner',ja:'断絶の刃',en:'Severance Blade',descJa:'攻撃力 +30、脅威 +10、AH +18',descEn:'Attack damage +30, lethality +10, ability haste +18',price:2800,parts:['reaver','greatsword'],stats:{bonusAttack:30,lethality:10,abilityHaste:18}},
+ {id:'arcane',ja:'秘術の焦点',en:'Arcane Focus',descJa:'魔力 +36、魔法防御貫通 +5、AH +10',descEn:'Ability power +26, magic penetration +5, ability haste +10',price:1300,parts:['focus','arcane_wand'],stats:{bonusMagicPower:36,magicPenFlat:5,abilityHaste:10}},
+ {id:'executioner',ja:'断絶の刃',en:'Severance Blade',descJa:'攻撃力 +36、脅威 +10、AH +18',descEn:'Attack damage +30, lethality +10, ability haste +18',price:2800,parts:['reaver','greatsword'],stats:{bonusAttack:36,lethality:10,abilityHaste:18}},
  {id:'bastion',ja:'不屈の城壁',en:'Unyielding Bastion',descJa:'レオン向け：攻撃力 +14、物理防御 +28、最大HP +30、AH +8',descEn:'Leon: attack damage +14, armor +28, max HP +30, ability haste +8',price:2700,parts:['ward','vital_crystal'],stats:{bonusAttack:14,armor:28,maxHp:30,abilityHaste:8}},
  {id:'thunder',ja:'雷鳴の連刃',en:'Thunderchain',descJa:'カイ向け：攻撃力 +18、攻撃速度 +40%、オンヒット魔法ダメージ +8',descEn:'Kai: attack damage +18, attack speed +40%, on-hit magic damage +8',price:2500,parts:['storm','war_pick'],stats:{bonusAttack:18,speed:.4,onHitMagic:8}},
- {id:'nexus',ja:'星界の導き',en:'Astral Conduit',descJa:'リン向け：魔力 +50、魔法防御貫通 +10、オムニヴァンプ +8%、AH +15、アルティメットヘイスト +10',descEn:'Rin: ability power +50, magic penetration +10, omnivamp +8%, ability haste +15, ultimate haste +10',price:3000,parts:['arcane','grand_rod'],stats:{bonusMagicPower:50,magicPenFlat:10,omnivamp:.08,abilityHaste:15,ultimateHaste:10}}
+ {id:'nexus',ja:'星界の導き',en:'Astral Conduit',descJa:'リン向け：魔力 +72、魔法防御貫通 +10、オムニヴァンプ +8%、AH +15、アルティメットヘイスト +10',descEn:'Rin: ability power +72, magic penetration +10, omnivamp +8%, ability haste +15, ultimate haste +10',price:3000,parts:['arcane','grand_rod'],stats:{bonusMagicPower:72,magicPenFlat:10,omnivamp:.08,abilityHaste:15,ultimateHaste:10}}
 ];
 // Recommendations are discoverability tags, never purchase restrictions.
 export const itemRoles = {
