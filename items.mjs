@@ -1,0 +1,16 @@
+// Prices are total value; crafting consumes owned components and charges the difference.
+export const items = [
+ {id:'blade',ja:'訓練の剣',en:'Training Sword',descJa:'攻撃力 +6',descEn:'Attack damage +6',price:30,stats:{bonusAttack:6}},
+ {id:'mail',ja:'守りの鎖帷子',en:'Guard Mail',descJa:'物理防御 +12',descEn:'Armor +12',price:30,stats:{armor:12}},
+ {id:'tempo',ja:'疾風の短剣',en:'Tempo Dagger',descJa:'攻撃速度 +15%',descEn:'Attack speed +15%',price:30,stats:{speed:.15}},
+ {id:'focus',ja:'術師の珠',en:'Mage Orb',descJa:'魔力 +10',descEn:'Ability power +10',price:30,stats:{bonusMagicPower:10}},
+ {id:'ward',ja:'守護者の刃',en:'Warden Blade',descJa:'攻撃力 +9、物理防御 +18',descEn:'Attack damage +9, armor +18',price:85,parts:['blade','mail'],stats:{bonusAttack:9,armor:18}},
+ {id:'storm',ja:'雷の牙',en:'Storm Fang',descJa:'攻撃速度 +25%、オンヒット魔法ダメージ +4',descEn:'Attack speed +25%, on-hit magic damage +4',price:85,parts:['blade','tempo'],stats:{speed:.25,onHitMagic:4}},
+ {id:'arcane',ja:'秘術の焦点',en:'Arcane Focus',descJa:'魔力 +18、魔法防御貫通 +5',descEn:'Ability power +18, magic penetration +5',price:85,parts:['focus','focus'],stats:{bonusMagicPower:18,magicPenFlat:5}},
+ {id:'bastion',ja:'不屈の城壁',en:'Unyielding Bastion',descJa:'レオン向け：攻撃力 +14、物理防御 +28、最大HP +30',descEn:'Leon: attack damage +14, armor +28, max HP +30',price:120,parts:['ward'],stats:{bonusAttack:14,armor:28,maxHp:30}},
+ {id:'thunder',ja:'雷鳴の連刃',en:'Thunderchain',descJa:'カイ向け：攻撃力 +8、攻撃速度 +40%、オンヒット魔法ダメージ +8',descEn:'Kai: attack damage +8, attack speed +40%, on-hit magic damage +8',price:120,parts:['storm'],stats:{bonusAttack:8,speed:.4,onHitMagic:8}},
+ {id:'nexus',ja:'星界の導き',en:'Astral Conduit',descJa:'リン向け：魔力 +28、魔法防御貫通 +10、オムニヴァンプ +8%',descEn:'Rin: ability power +28, magic penetration +10, omnivamp +8%',price:120,parts:['arcane'],stats:{bonusMagicPower:28,magicPenFlat:10,omnivamp:.08}}
+];
+export const itemById = id => items.find(i=>i.id===id);
+export function quote(inventory,item){const remaining=[...inventory],used=[];for(const id of item.parts||[]){const index=remaining.indexOf(id);if(index>=0){remaining.splice(index,1);used.push(id)}}return {used,cost:item.price-used.reduce((n,id)=>n+itemById(id).price,0)};}
+export function purchase(inventory,gold,id){const item=itemById(id);if(!item)return null;const {used,cost}=quote(inventory,item);if(gold<cost)return null;const next=[...inventory];for(const part of used)next.splice(next.indexOf(part),1);next.push(id);return {inventory:next,gold:gold-cost,used,cost};}
