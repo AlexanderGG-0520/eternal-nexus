@@ -1,15 +1,15 @@
 import assert from 'node:assert/strict';
 import {items,purchase,quote} from '../items.mjs';
 import {makeStats,scaledDamage} from '../combat.mjs';
-let bag=[], gold=180;
+let bag=[], gold=1800;
 for(const id of ['blade','mail','ward','bastion']) {const result=purchase(bag,gold,id);assert.ok(result);bag=result.inventory;gold=result.gold;}
-assert.deepEqual(bag,['bastion']);assert.equal(gold,60);
-assert.equal(quote(['focus','focus'],items.find(i=>i.id==='arcane')).cost,25);
+assert.deepEqual(bag,['bastion']);assert.equal(gold,600);
+assert.equal(quote(['focus','focus'],items.find(i=>i.id==='arcane')).cost,250);
 const intermediate=items.find(i=>i.id==='reaver');
 const core=items.find(i=>i.id==='executioner');
 assert.ok(intermediate.parts.length && intermediate.stats.lethality>0);
 assert.ok(core.parts.includes(intermediate.id));
-const upgrade=purchase(['reaver'],100,'executioner');
+const upgrade=purchase(['reaver'],1000,'executioner');
 assert.deepEqual(upgrade.inventory,['executioner']);
 assert.equal(upgrade.cost,core.price-intermediate.price);
 assert.equal(purchase([],0,'blade'),null);
