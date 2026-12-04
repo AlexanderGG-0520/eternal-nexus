@@ -4,7 +4,7 @@ export const items = [
  {id:'starter_guard',ja:'守り手の盾',en:'Guardian Shield',descJa:'スターター：最大HP +20、物理防御 +8',descEn:'Starter: max HP +20, armor +8',price:450,starter:true,stats:{maxHp:20,armor:8}},
  {id:'starter_blade',ja:'駆け手の刃',en:'Runner Blade',descJa:'スターター：攻撃力 +5、攻撃速度 +10%',descEn:'Starter: attack damage +5, attack speed +10%',price:450,starter:true,stats:{bonusAttack:5,speed:.1}},
  {id:'starter_orb',ja:'術師の種火',en:'Mage Ember',descJa:'スターター：魔力 +8、最大HP +10',descEn:'Starter: ability power +8, max HP +10',price:400,starter:true,stats:{bonusMagicPower:8,maxHp:10}},
- {id:'potion',ja:'回復ポーション',en:'Health Potion',descJa:'4キーで使用：HPを30回復',descEn:'Press 4 to restore 30 HP',price:50,consumable:true,stats:{}},
+ {id:'potion',ja:'回復ポーション',en:'Health Potion',descJa:'4キーで使用：5秒かけてHPを30回復（重複不可）',descEn:'Press 4 to restore 30 HP over 5 seconds (does not stack)',price:50,consumable:true,stats:{}},
  {id:'blade',ja:'訓練の剣',en:'Training Sword',descJa:'攻撃力 +6',descEn:'Attack damage +6',price:30,stats:{bonusAttack:6}},
  {id:'mail',ja:'守りの鎖帷子',en:'Guard Mail',descJa:'物理防御 +12',descEn:'Armor +12',price:30,stats:{armor:12}},
  {id:'tempo',ja:'疾風の短剣',en:'Tempo Dagger',descJa:'攻撃速度 +15%',descEn:'Attack speed +15%',price:30,stats:{speed:.15}},
