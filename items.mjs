@@ -5,19 +5,19 @@ export const items = [
  {id:'starter_blade',ja:'駆け手の刃',en:'Runner Blade',descJa:'スターター：攻撃力 +5、攻撃速度 +10%',descEn:'Starter: attack damage +5, attack speed +10%',price:450,starter:true,stats:{bonusAttack:5,speed:.1}},
  {id:'starter_orb',ja:'術師の種火',en:'Mage Ember',descJa:'スターター：魔力 +8、最大HP +10',descEn:'Starter: ability power +8, max HP +10',price:400,starter:true,stats:{bonusMagicPower:8,maxHp:10}},
  {id:'potion',ja:'回復ポーション',en:'Health Potion',descJa:'4キーで使用：5秒かけてHPを30回復（重複不可）',descEn:'Press 4 to restore 30 HP over 5 seconds (does not stack)',price:50,consumable:true,stats:{}},
- {id:'blade',ja:'訓練の剣',en:'Training Sword',descJa:'攻撃力 +6',descEn:'Attack damage +6',price:300,stats:{bonusAttack:6}},
+ {id:'blade',ja:'訓練の剣',en:'Training Sword',descJa:'攻撃力 +6',descEn:'Attack damage +6',price:350,stats:{bonusAttack:6}},
  {id:'mail',ja:'守りの鎖帷子',en:'Guard Mail',descJa:'物理防御 +12',descEn:'Armor +12',price:300,stats:{armor:12}},
- {id:'tempo',ja:'疾風の短剣',en:'Tempo Dagger',descJa:'攻撃速度 +15%',descEn:'Attack speed +15%',price:300,stats:{speed:.15}},
- {id:'focus',ja:'術師の珠',en:'Mage Orb',descJa:'魔力 +10',descEn:'Ability power +10',price:300,stats:{bonusMagicPower:10}},
- {id:'edge',ja:'研磨の刃',en:'Honed Edge',descJa:'攻撃力 +5、AH +5',descEn:'Attack damage +5, ability haste +5',price:350,stats:{bonusAttack:5,abilityHaste:5}},
- {id:'ward',ja:'守護者の刃',en:'Warden Blade',descJa:'攻撃力 +9、物理防御 +18',descEn:'Attack damage +9, armor +18',price:850,parts:['blade','mail'],stats:{bonusAttack:9,armor:18}},
- {id:'storm',ja:'雷の牙',en:'Storm Fang',descJa:'攻撃速度 +25%、オンヒット魔法ダメージ +4',descEn:'Attack speed +25%, on-hit magic damage +4',price:850,parts:['blade','tempo'],stats:{speed:.25,onHitMagic:4}},
- {id:'reaver',ja:'追撃の刃',en:'Pursuit Blade',descJa:'攻撃力 +12、脅威 +5、AH +10',descEn:'Attack damage +12, lethality +5, ability haste +10',price:850,parts:['blade','edge'],stats:{bonusAttack:12,lethality:5,abilityHaste:10}},
- {id:'arcane',ja:'秘術の焦点',en:'Arcane Focus',descJa:'魔力 +18、魔法防御貫通 +5、AH +10',descEn:'Ability power +18, magic penetration +5, ability haste +10',price:850,parts:['focus','focus'],stats:{bonusMagicPower:18,magicPenFlat:5,abilityHaste:10}},
- {id:'executioner',ja:'断絶の刃',en:'Severance Blade',descJa:'攻撃力 +20、脅威 +10、AH +18',descEn:'Attack damage +20, lethality +10, ability haste +18',price:1200,parts:['reaver'],stats:{bonusAttack:20,lethality:10,abilityHaste:18}},
- {id:'bastion',ja:'不屈の城壁',en:'Unyielding Bastion',descJa:'レオン向け：攻撃力 +14、物理防御 +28、最大HP +30、AH +8',descEn:'Leon: attack damage +14, armor +28, max HP +30, ability haste +8',price:1200,parts:['ward'],stats:{bonusAttack:14,armor:28,maxHp:30,abilityHaste:8}},
- {id:'thunder',ja:'雷鳴の連刃',en:'Thunderchain',descJa:'カイ向け：攻撃力 +8、攻撃速度 +40%、オンヒット魔法ダメージ +8',descEn:'Kai: attack damage +8, attack speed +40%, on-hit magic damage +8',price:1200,parts:['storm'],stats:{bonusAttack:8,speed:.4,onHitMagic:8}},
- {id:'nexus',ja:'星界の導き',en:'Astral Conduit',descJa:'リン向け：魔力 +28、魔法防御貫通 +10、オムニヴァンプ +8%、AH +15、アルティメットヘイスト +10',descEn:'Rin: ability power +28, magic penetration +10, omnivamp +8%, ability haste +15, ultimate haste +10',price:1200,parts:['arcane'],stats:{bonusMagicPower:28,magicPenFlat:10,omnivamp:.08,abilityHaste:15,ultimateHaste:10}}
+ {id:'tempo',ja:'疾風の短剣',en:'Tempo Dagger',descJa:'攻撃速度 +15%',descEn:'Attack speed +15%',price:250,stats:{speed:.15}},
+ {id:'focus',ja:'術師の珠',en:'Mage Orb',descJa:'魔力 +10',descEn:'Ability power +10',price:400,stats:{bonusMagicPower:10}},
+ {id:'edge',ja:'研磨の刃',en:'Honed Edge',descJa:'攻撃力 +5、AH +5',descEn:'Attack damage +5, ability haste +5',price:450,stats:{bonusAttack:5,abilityHaste:5}},
+ {id:'ward',ja:'守護者の刃',en:'Warden Blade',descJa:'攻撃力 +9、物理防御 +18',descEn:'Attack damage +9, armor +18',price:1100,parts:['blade','mail'],stats:{bonusAttack:9,armor:18}},
+ {id:'storm',ja:'雷の牙',en:'Storm Fang',descJa:'攻撃速度 +25%、オンヒット魔法ダメージ +4',descEn:'Attack speed +25%, on-hit magic damage +4',price:1050,parts:['blade','tempo'],stats:{speed:.25,onHitMagic:4}},
+ {id:'reaver',ja:'追撃の刃',en:'Pursuit Blade',descJa:'攻撃力 +12、脅威 +5、AH +10',descEn:'Attack damage +12, lethality +5, ability haste +10',price:1200,parts:['blade','edge'],stats:{bonusAttack:12,lethality:5,abilityHaste:10}},
+ {id:'arcane',ja:'秘術の焦点',en:'Arcane Focus',descJa:'魔力 +18、魔法防御貫通 +5、AH +10',descEn:'Ability power +18, magic penetration +5, ability haste +10',price:1300,parts:['focus','focus'],stats:{bonusMagicPower:18,magicPenFlat:5,abilityHaste:10}},
+ {id:'executioner',ja:'断絶の刃',en:'Severance Blade',descJa:'攻撃力 +20、脅威 +10、AH +18',descEn:'Attack damage +20, lethality +10, ability haste +18',price:2800,parts:['reaver'],stats:{bonusAttack:20,lethality:10,abilityHaste:18}},
+ {id:'bastion',ja:'不屈の城壁',en:'Unyielding Bastion',descJa:'レオン向け：攻撃力 +14、物理防御 +28、最大HP +30、AH +8',descEn:'Leon: attack damage +14, armor +28, max HP +30, ability haste +8',price:2700,parts:['ward'],stats:{bonusAttack:14,armor:28,maxHp:30,abilityHaste:8}},
+ {id:'thunder',ja:'雷鳴の連刃',en:'Thunderchain',descJa:'カイ向け：攻撃力 +8、攻撃速度 +40%、オンヒット魔法ダメージ +8',descEn:'Kai: attack damage +8, attack speed +40%, on-hit magic damage +8',price:2500,parts:['storm'],stats:{bonusAttack:8,speed:.4,onHitMagic:8}},
+ {id:'nexus',ja:'星界の導き',en:'Astral Conduit',descJa:'リン向け：魔力 +28、魔法防御貫通 +10、オムニヴァンプ +8%、AH +15、アルティメットヘイスト +10',descEn:'Rin: ability power +28, magic penetration +10, omnivamp +8%, ability haste +15, ultimate haste +10',price:3000,parts:['arcane'],stats:{bonusMagicPower:28,magicPenFlat:10,omnivamp:.08,abilityHaste:15,ultimateHaste:10}}
 ];
 // Recommendations are discoverability tags, never purchase restrictions.
 export const itemRoles = {
