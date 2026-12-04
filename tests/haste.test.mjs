@@ -1,0 +1,15 @@
+import { strict as assert } from 'node:assert';
+import { skillCooldown, baseCooldowns, makeStats } from '../combat.mjs';
+import { itemById, purchase } from '../items.mjs';
+assert.equal(skillCooldown(10, 0, 100, false), 10);
+assert.equal(skillCooldown(10, 100, 0, false), 5);
+assert.equal(skillCooldown(30, 20, 30, true), 20);
+assert.equal(skillCooldown(10, 20, 30, false), 10*100/120);
+assert.equal(baseCooldowns.arcanist[3], baseCooldowns.vanguard[3]);
+const stats=makeStats();
+const crafted=purchase(['arcane'],100,'nexus');
+for(const [k,v] of Object.entries(itemById('arcane').stats)) stats[k]-=v;
+for(const [k,v] of Object.entries(itemById(crafted.inventory[0]).stats)) stats[k]+=v;
+assert.equal(stats.abilityHaste,5);
+assert.equal(stats.ultimateHaste,10);
+console.log('haste checks passed');
