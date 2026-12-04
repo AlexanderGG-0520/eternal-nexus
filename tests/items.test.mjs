@@ -5,6 +5,13 @@ let bag=[], gold=180;
 for(const id of ['blade','mail','ward','bastion']) {const result=purchase(bag,gold,id);assert.ok(result);bag=result.inventory;gold=result.gold;}
 assert.deepEqual(bag,['bastion']);assert.equal(gold,60);
 assert.equal(quote(['focus','focus'],items.find(i=>i.id==='arcane')).cost,25);
+const intermediate=items.find(i=>i.id==='reaver');
+const core=items.find(i=>i.id==='executioner');
+assert.ok(intermediate.parts.length && intermediate.stats.lethality>0);
+assert.ok(core.parts.includes(intermediate.id));
+const upgrade=purchase(['reaver'],100,'executioner');
+assert.deepEqual(upgrade.inventory,['executioner']);
+assert.equal(upgrade.cost,core.price-intermediate.price);
 assert.equal(purchase([],0,'blade'),null);
 const stats=makeStats();const before=scaledDamage(stats,{ad:1});const speed=1.4;assert.equal(scaledDamage(stats,{ad:1}),before);assert.ok(1.2/speed<1.2);
 console.log('item crafting and attack-speed invariants passed');

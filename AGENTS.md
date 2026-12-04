@@ -1,5 +1,9 @@
 # Eternal Nexus
 
+## Game direction
+- Target cooperative PvE for one to three players; the current game is single-player until multiplayer is implemented and verified.
+- Item roles are recommendations, not restrictions. Useful stats such as lethality can appear on components and intermediate items as well as core items.
+
 ## Art direction
 - Style line: hand-painted low-poly fantasy, teal shadow and amber rune light, chunky elegant silhouettes, warm cinematic haze.
 - Palette: #07131b obsidian teal, #17433f jade, #28b7a3 sea glass, #f1b85b amber, #e8e4d8 parchment, #d75d48 ember.
