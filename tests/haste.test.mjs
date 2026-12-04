@@ -13,3 +13,11 @@ for(const [k,v] of Object.entries(itemById(crafted.inventory[0]).stats)) stats[k
 assert.equal(stats.abilityHaste,5);
 assert.equal(stats.ultimateHaste,10);
 console.log('haste checks passed');
+const adCraft=purchase(['blade','edge'],100,'reaver');
+assert.deepEqual(adCraft.used,['blade','edge']);
+assert.equal(adCraft.cost,20);
+const adCore=purchase(adCraft.inventory,100,'executioner');
+assert.equal(adCore.cost,35);
+assert.equal(itemById(adCore.inventory[0]).stats.abilityHaste,18);
+assert.equal(skillCooldown(10,itemById(adCore.inventory[0]).stats.abilityHaste),10*100/118);
+assert.equal(itemById('bastion').stats.abilityHaste,8);
