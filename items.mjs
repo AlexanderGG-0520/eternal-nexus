@@ -19,6 +19,12 @@ export const items = [
  {id:'thunder',ja:'雷鳴の連刃',en:'Thunderchain',descJa:'カイ向け：攻撃力 +8、攻撃速度 +40%、オンヒット魔法ダメージ +8',descEn:'Kai: attack damage +8, attack speed +40%, on-hit magic damage +8',price:120,parts:['storm'],stats:{bonusAttack:8,speed:.4,onHitMagic:8}},
  {id:'nexus',ja:'星界の導き',en:'Astral Conduit',descJa:'リン向け：魔力 +28、魔法防御貫通 +10、オムニヴァンプ +8%、AH +15、アルティメットヘイスト +10',descEn:'Rin: ability power +28, magic penetration +10, omnivamp +8%, ability haste +15, ultimate haste +10',price:120,parts:['arcane'],stats:{bonusMagicPower:28,magicPenFlat:10,omnivamp:.08,abilityHaste:15,ultimateHaste:10}}
 ];
+// Recommendations are discoverability tags, never purchase restrictions.
+export const itemRoles = {
+ starter_guard:['tank','fighter','support'], starter_blade:['fighter','marksman','assassin'], starter_orb:['mage','support'], potion:[],
+ blade:['fighter','marksman','assassin'], mail:['tank','fighter','support'], tempo:['marksman','fighter','assassin'], focus:['mage','support'], edge:['fighter','assassin'],
+ ward:['tank','fighter'], storm:['marksman','fighter','assassin'], reaver:['assassin','fighter'], arcane:['mage'], executioner:['assassin','fighter'], bastion:['tank','fighter'], thunder:['marksman','fighter','assassin'], nexus:['mage','support']
+};
 export const itemById = id => items.find(i=>i.id===id);
 export function quote(inventory,item){const remaining=[...inventory],used=[];for(const id of item.parts||[]){const index=remaining.indexOf(id);if(index>=0){remaining.splice(index,1);used.push(id)}}return {used,cost:item.price-used.reduce((n,id)=>n+itemById(id).price,0)};}
 export function purchase(inventory,gold,id){const item=itemById(id);if(!item || (item.starter && inventory.some(id=>itemById(id)?.starter)))return null;const {used,cost}=quote(inventory,item);if(gold<cost || inventory.length-used.length+1>INVENTORY_LIMIT)return null;const next=[...inventory];for(const part of used)next.splice(next.indexOf(part),1);next.push(id);return {inventory:next,gold:gold-cost,used,cost};}
