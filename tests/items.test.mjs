@@ -4,7 +4,7 @@ import {makeStats,scaledDamage} from '../combat.mjs';
 let bag=[], gold=3500;
 for(const id of ['blade','mail','ward','bastion']) {const result=purchase(bag,gold,id);assert.ok(result);bag=result.inventory;gold=result.gold;}
 assert.deepEqual(bag,['bastion']);assert.equal(gold,800);
-assert.equal(quote(['focus','focus'],items.find(i=>i.id==='arcane')).cost,500);
+assert.equal(quote(['focus','arcane_wand'],items.find(i=>i.id==='arcane')).cost,50);
 const intermediate=items.find(i=>i.id==='reaver');
 const core=items.find(i=>i.id==='executioner');
 assert.ok(intermediate.parts.length && intermediate.stats.lethality>0);
@@ -24,3 +24,5 @@ assert.equal(first.gold, 0);
 assert.equal(buy(['blade','blade','blade','blade','blade','blade'],1000,'potion'), null);
 assert.ok(buy(['blade','mail','blade','blade','blade','blade'],1500,'ward'));
 assert.equal(buy(['starter_blade'],1000,'starter_orb'), null);
+
+for (const [component,coreId] of [['war_pick','thunder'],['greatsword','executioner'],['arcane_wand','arcane'],['grand_rod','nexus']]) { const part=items.find(i=>i.id===component), target=items.find(i=>i.id===coreId); assert.ok(target.parts.includes(component)); assert.equal(quote([component],target).cost,target.price-part.price); assert.ok(purchase([component],target.price-part.price,coreId)); }
